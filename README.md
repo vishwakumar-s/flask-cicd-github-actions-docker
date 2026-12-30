@@ -1,52 +1,181 @@
-# Flask CI/CD with GitHub Actions and Docker
+# CI/CD Pipeline using GitHub Actions and Docker
 
-This project demonstrates how to test a Flask application and deliver a versioned Docker image. Each image carries the Git commit SHA so a build can be traced back to its source.
+## Project Overview
 
-## Pipeline
+I developed this project to gain practical experience in DevOps automation, containerization, and continuous integration and delivery.
 
-1. The [workflow](.github/workflows/ci-cd.yml) runs pytest on Python 3.12 for pull requests targeting main, pushes to main and manual runs.
-2. After the tests pass, Docker builds the image and starts Gunicorn as a non-root user. The runner checks the JSON response from /health and removes the test container.
-3. Only a push to main publishes the tested image to GitHub Container Registry (GHCR). The job uses the built-in GitHub token with package write permission. No Docker Hub password is required.
+The project automates the testing, building, validation, and publishing of a Dockerized Flask application using GitHub Actions.
 
-Delivery ends at the registry. Hosting the service on a cloud server is a separate step.
+## Technologies Used
 
-## Run locally on Windows
+- Python
+- Flask
+- Docker
+- GitHub Actions
+- GitHub Container Registry (GHCR)
+- Pytest
+- Gunicorn
+- Git
 
-From the folder containing Dockerfile, open Command Prompt with Python 3.12 installed.
+## Key Features
+
+- Automated CI/CD pipeline
+- Docker-based application containerization
+- Automated unit testing
+- Container health checks
+- Docker image versioning using Git commit SHA
+- Automated Docker image publishing
+- Non-root container execution
+
+## CI/CD Pipeline Architecture
+
+```mermaid
+flowchart TD
+    A[Developer Pushes Code] --> B[GitHub Repository]
+    B --> C[GitHub Actions]
+    C --> D[Automated Testing]
+    D --> E[Docker Image Build]
+    E --> F[Container Health Check]
+    F --> G[Publish Image to GHCR]
+```
+
+## Project Structure
+
+```text
+flask-cicd-github-actions-docker/
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml
+├── flaskr/
+│   ├── __init__.py
+│   ├── app.py
+│   └── templates/
+│       └── demo.html
+├── tests/
+│   └── test_app.py
+├── .dockerignore
+├── .gitignore
+├── Dockerfile
+├── requirements.txt
+├── requirements-dev.txt
+└── README.md
+```
+
+## CI/CD Workflow
+
+1. Developer pushes code to GitHub.
+2. GitHub Actions automatically triggers the workflow.
+3. Python dependencies are installed.
+4. Automated tests are executed using Pytest.
+5. Docker builds the application image.
+6. The container starts and undergoes a health check.
+7. Successful pushes to the main branch publish the image to GHCR.
+
+## Installation and Execution
+
+### 1. Clone the Repository
+
+```cmd
+git clone https://github.com/vishwakumar-s/flask-cicd-github-actions-docker.git
+cd flask-cicd-github-actions-docker
+```
+
+### 2. Create a Virtual Environment
 
 ```cmd
 py -3.12 -m venv .venv
 .venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```cmd
 python -m pip install -r requirements-dev.txt
+```
+
+### 4. Run Automated Tests
+
+```cmd
 python -m pytest -q
+```
+
+### 5. Run the Application
+
+```cmd
 python -m flask --app flaskr.app run --port 8000
 ```
 
-Open [the demo](http://127.0.0.1:8000/). Stop it with Ctrl+C before using Docker on the same port.
+Access the application at http://localhost:8000
 
-## Run with Docker Desktop
+## Docker Implementation
+
+Stop the local Flask server before running Docker.
+
+### Build Docker Image
 
 ```cmd
 docker build -t flask-demo .
-docker run --rm -p 127.0.0.1:8000:8000 flask-demo
 ```
 
-In a second terminal, run `curl http://127.0.0.1:8000/health`. Expect `{"status":"ok"}`.
+### Run Docker Container
 
-| Request | Response |
-| --- | --- |
-| GET / | Links to the demo endpoints |
-| GET /health | Service status |
-| GET /json/ | Sample JSON |
-| GET /hello/Vishwa | Personalised greeting |
-| GET /hello/random | Random greeting |
-| GET /primes/5 | First five prime numbers |
-| GET /primes/1001 | HTTP 400 because the limit is 1,000 |
+```cmd
+docker run --rm -p 8000:8000 flask-demo
+```
 
-## Verify delivery
+### Verify Application Health
 
-Open **Actions** in GitHub and select the run for your commit. Check the test and container logs. After a successful push to main, look under **Packages** for the image tagged with the full commit SHA. If publishing fails with a permission error, check repository Actions policies and the package's repository access.
+```cmd
+curl http://localhost:8000/health
+```
 
-## Project background
+Expected response
 
-This is a reimplementation of the routes in [mgrum/flask-example-cicd](https://github.com/mgrum/flask-example-cicd), the example identified by the supplied archive's setup.py. This version uses pure Python in place of the Cython extension, a new HTML template, a health endpoint, new tests and one GitHub Actions workflow in place of the example's four workflows.
+```json
+{
+  "status": "ok"
+}
+```
+
+## Application Endpoints
+
+| Endpoint | Description |
+|----------|-------------|
+| / | Application homepage |
+| /health | Application health status |
+| /json/ | JSON response |
+| /hello/Vishwa | Personalized greeting |
+| /hello/random | Random greeting |
+| /primes/5 | Prime number generation |
+
+## Key Learning Outcomes
+
+Through this project, I gained hands-on experience in:
+
+- Implementing CI/CD pipelines using GitHub Actions.
+- Containerizing applications using Docker.
+- Automating application testing and validation.
+- Managing Docker images and container registries.
+- Understanding continuous integration and delivery.
+- Working with Git-based version control.
+
+## Future Enhancements
+
+- AWS EC2 deployment
+- Infrastructure automation using Terraform
+- Kubernetes orchestration
+- Monitoring using Prometheus and Grafana
+- Automated rollback mechanisms
+
+## Acknowledgement
+
+The Flask application is adapted from the
+[original Flask example](https://github.com/mgrum/flask-example-cicd).
+
+## Author
+
+**Vishwakumar S**
+
+AWS Cloud & DevOps Engineer | M.Sc Information Technology
+
+GitHub: https://github.com/vishwakumar-s
