@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} | Flask CI/CD</title>
+<style>
+body{margin:12vh auto;padding:0 6%;max-width:740px;background:#0b1824;color:#eef6ff;font:18px/1.6 system-ui}
+small{color:#6de5bb;letter-spacing:.16em;font-weight:bold}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;letter-spacing:-.04em}
+p{color:#c8d8ea;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+a{color:#8df7d0;text-decoration:none;padding:10px 16px;border:1px solid #436174;border-radius:8px}
+a:hover,a:focus{background:#18384a}
+</style>
+<main>
+<small>FLASK / CI/CD</small>
+<h1>{{ title }}</h1>
+<p>{{ result }}</p>
+<nav aria-label="Demo endpoints">
+<a href="/">Home</a><a href="/hello/random">Random greeting</a>
+<a href="/primes/10">First 10 primes</a><a href="/json/">JSON</a><a href="/health">Health</a>
+</nav>
+</main>
+</html>
